@@ -43,6 +43,7 @@ Variables de entorno (se definen al compilar, ninguna es secreta):
 2. En GitHub: Settings, Pages, Source: GitHub Actions. En Custom domain: `yunga.com.ar` y activar «Enforce HTTPS».
 3. En el DNS del dominio: registros `A` del apex hacia las IP de GitHub Pages y un `CNAME` de `www` hacia `<usuario>.github.io` (confirmá las IP vigentes en la documentación de GitHub).
 4. `public/CNAME` ya trae el dominio.
+5. Las variables `NEXT_PUBLIC_*` se cargan en Settings, Secrets and variables, Actions, pestaña Variables; el flujo las pasa al compilar.
 
 El sitio se sirve desde la raíz del dominio: no soporta publicarse bajo `usuario.github.io/repo` sin cambiar los enlaces absolutos.
 
