@@ -1,4 +1,10 @@
-# Yunga
+import { sitio } from "@/contenido/sitio";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const contacto = sitio.email ? `\n\n## Contacto\n\n${sitio.email}` : "";
+  return new Response(`# Yunga
 
 > Yunga es un software para administrar barrios privados, countries y comunidades del norte argentino. Reúne novedades oficiales, reclamos con seguimiento y expensas explicadas en una app para los vecinos y un panel para la administración.
 
@@ -18,11 +24,8 @@ Yunga es de Salta (Argentina) y empieza por el NOA: Salta, Tucumán y Córdoba. 
 
 ## Páginas
 
-- [Inicio](https://yunga.com.ar/): qué es, cómo funciona, para quién, preguntas frecuentes y pedido de demo.
-- [Preguntas frecuentes](https://yunga.com.ar/#preguntas)
-- [Política de privacidad](https://yunga.com.ar/privacidad/)
-- [Términos de uso](https://yunga.com.ar/terminos/)
-
-## Contacto
-
-contacto@yunga.com.ar
+- [Inicio](${sitio.url}/): qué es, cómo funciona, para quién, preguntas frecuentes y pedido de demo.
+- [Preguntas frecuentes](${sitio.url}/#preguntas)
+- [Política de privacidad](${sitio.url}/privacidad/)
+- [Términos de uso](${sitio.url}/terminos/)${contacto}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

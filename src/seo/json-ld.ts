@@ -15,12 +15,9 @@ export function grafoJsonLd() {
         logo: `${base}/logo-yunga.png`,
         description: sitio.descripcionCorta,
         areaServed: sitio.provincias.map((p) => ({ "@type": "AdministrativeArea", name: `${p}, Argentina` })),
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "ventas",
-          email: sitio.email,
-          availableLanguage: "es-AR",
-        },
+        ...(sitio.email
+          ? { contactPoint: { "@type": "ContactPoint", contactType: "ventas", email: sitio.email, availableLanguage: "es-AR" } }
+          : {}),
         sameAs: [],
       },
       {

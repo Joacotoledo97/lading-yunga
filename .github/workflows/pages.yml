@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
         env:
           # Se cargan en Settings > Secrets and variables > Actions > Variables (no son secretas)
+          NEXT_PUBLIC_EMAIL: ${{ vars.NEXT_PUBLIC_EMAIL }}
+          NEXT_PUBLIC_RAZON_SOCIAL: ${{ vars.NEXT_PUBLIC_RAZON_SOCIAL }}
           NEXT_PUBLIC_WHATSAPP: ${{ vars.NEXT_PUBLIC_WHATSAPP }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
           NEXT_PUBLIC_OCULTAR_PENDIENTES: ${{ vars.NEXT_PUBLIC_OCULTAR_PENDIENTES }}

@@ -15,11 +15,12 @@ function evento(nombre: string, datos: Record<string, string> = {}) {
 
 export function Formulario() {
   const [errores, setErrores] = useState<Errores>({});
-  const [estado, setEstado] = useState<"reposo" | "enviando" | "ok" | "error">("reposo");
+  const [estado, setEstado] = useState<"reposo" | "enviando" | "ok" | "error" | "sin-destino">("reposo");
   const inicio = useRef<number>(0);
   const empezo = useRef(false);
 
-  const mailtoBase = `mailto:${sitio.email}`;
+  const mailtoBase = sitio.email ? `mailto:${sitio.email}` : undefined;
+  const enlaceEmail = mailtoBase ? <a className="underline" href={mailtoBase}>{sitio.email}</a> : null;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,9 +65,12 @@ export function Formulario() {
       if (sitio.whatsapp) {
         evento("form_submit", { via: "whatsapp" });
         window.location.href = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(texto)}`;
-      } else {
+      } else if (mailtoBase) {
         evento("form_submit", { via: "email" });
         window.location.href = `${mailtoBase}?subject=${encodeURIComponent("Pedido de demo de Yunga")}&body=${encodeURIComponent(texto)}`;
+      } else {
+        setEstado("sin-destino");
+        return;
       }
       setEstado("ok");
     } catch {
@@ -141,8 +145,9 @@ export function Formulario() {
           {estado === "enviando" ? "Enviando…" : "Pedí una demo"}
         </button>
         <div id="form-estado" role="status" aria-live="polite" className="mt-4 text-[1rem]">
-          {estado === "ok" ? <p>Listo. Si no se abrió tu app de mensajes o de correo, escribinos a <a className="underline" href={mailtoBase}>{sitio.email}</a> y te respondemos en un día hábil.</p> : null}
-          {estado === "error" ? <p className="font-semibold text-[#ffd9cf]">No pudimos enviar tu consulta. Probá de nuevo en un rato o escribinos a <a className="underline" href={mailtoBase}>{sitio.email}</a>.</p> : null}
+          {estado === "ok" ? <p>Listo. Te respondemos en un día hábil.{enlaceEmail ? <> Si no se abrió tu app de mensajes o de correo, escribinos a {enlaceEmail}.</> : null}</p> : null}
+          {estado === "error" ? <p className="font-semibold text-[#ffd9cf]">No pudimos enviar tu consulta. Probá de nuevo en un rato{enlaceEmail ? <> o escribinos a {enlaceEmail}</> : null}.</p> : null}
+          {estado === "sin-destino" ? <p className="font-semibold text-[#ffd9cf]">El formulario todavía no está habilitado. Tu consulta no se envió.</p> : null}
         </div>
       </div>
     </form>

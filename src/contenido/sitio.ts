@@ -3,12 +3,14 @@
 
 export const sitio = {
   nombre: "Yunga",
-  dominio: "yunga.com.ar",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://yunga.com.ar").replace(/\/$/, ""),
+  // En GitHub Actions la completa GitHub Pages (con o sin dominio propio).
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   descripcionCorta:
     "Software para administrar barrios privados, countries y comunidades del norte argentino.",
-  // Contacto genérico (sin datos de personas).
-  email: "contacto@yunga.com.ar",
+  // Email de contacto genérico (sin datos de personas). Vacío = pendiente.
+  email: process.env.NEXT_PUBLIC_EMAIL || "",
+  // Razón social para el pie. Vacío = pendiente.
+  razonSocial: process.env.NEXT_PUBLIC_RAZON_SOCIAL || "",
   // Número de WhatsApp de la empresa, solo dígitos con código de país (ej. 5493870000000).
   // Vacío = pendiente: el sitio muestra el marcador y el formulario cae a email.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "",
