@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Pendiente } from "@/componentes/ui/Pendiente";
+import { Email } from "@/componentes/ui/Email";
 import { sitio, ruta } from "@/contenido/sitio";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function Pagina() {
         <h2>Quién los ve y cuánto tiempo los guardamos</h2>
         <p>Los ve el equipo de Yunga. <Pendiente>plazo de conservación y dónde se guardan los pedidos</Pendiente></p>
         <h2>Cómo pedir que los borremos</h2>
-        <p>Escribinos a {sitio.email} y borramos tus datos. Podés acceder, rectificar o suprimir tus datos según la Ley 25.326 de Protección de Datos Personales; el organismo de control es la Agencia de Acceso a la Información Pública. <Pendiente>revisar la redacción y la inscripción de bases si corresponde</Pendiente></p>
+        <p>Escribinos a <Email className="underline" /> y borramos tus datos. Podés acceder, rectificar o suprimir tus datos según la Ley 25.326 de Protección de Datos Personales; el organismo de control es la Agencia de Acceso a la Información Pública. <Pendiente>revisar la redacción y la inscripción de bases si corresponde</Pendiente></p>
         <h2>Cookies y medición</h2>
         <p>Este sitio no usa cookies de seguimiento. <Pendiente>herramienta de medición sin cookies</Pendiente></p>
       </div>

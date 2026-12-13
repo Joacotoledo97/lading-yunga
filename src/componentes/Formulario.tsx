@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { Email } from "./ui/Email";
 import { sitio, MENSAJE_DEMO, ruta } from "@/contenido/sitio";
 
 type Errores = Partial<Record<"nombre" | "contacto" | "rol" | "provincia" | "consentimiento", string>>;
@@ -19,7 +20,7 @@ export function Formulario() {
   const inicio = useRef<number>(0);
   const empezo = useRef(false);
 
-  const mailtoBase = `mailto:${sitio.email}`;
+  const mailtoBase = sitio.email ? `mailto:${sitio.email}` : "";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,9 +65,12 @@ export function Formulario() {
       if (sitio.whatsapp) {
         evento("form_submit", { via: "whatsapp" });
         window.location.href = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(texto)}`;
-      } else {
+      } else if (mailtoBase) {
         evento("form_submit", { via: "email" });
-        window.location.href = `${mailtoBase}?subject=${encodeURIComponent("Pedido de demo de Yunga")}&body=${encodeURIComponent(texto)}`;
+        window.location.href = `${mailtoBase}?subject=${encodeURIComponent(`Pedido de demo de ${sitio.nombre}`)}&body=${encodeURIComponent(texto)}`;
+      } else {
+        // Sin endpoint, WhatsApp ni email configurados no hay a dónde enviar el pedido.
+        throw new Error("sin canal de contacto");
       }
       setEstado("ok");
     } catch {
@@ -80,9 +84,7 @@ export function Formulario() {
       onFocus={() => {
         if (!empezo.current) { empezo.current = true; inicio.current = Date.now(); evento("form_start"); }
       }}
-      action={mailtoBase}
-      method="post"
-      encType="text/plain"
+      {...(mailtoBase ? { action: mailtoBase, method: "post", encType: "text/plain" } : {})}
       noValidate
       className="grid gap-5 sm:grid-cols-2"
       aria-describedby="form-estado"
@@ -141,8 +143,8 @@ export function Formulario() {
           {estado === "enviando" ? "Enviando…" : "Pedí una demo"}
         </button>
         <div id="form-estado" role="status" aria-live="polite" className="mt-4 text-[1rem]">
-          {estado === "ok" ? <p>Listo. Si no se abrió tu app de mensajes o de correo, escribinos a <a className="underline" href={mailtoBase}>{sitio.email}</a> y te respondemos en un día hábil.</p> : null}
-          {estado === "error" ? <p className="font-semibold text-[#ffd9cf]">No pudimos enviar tu consulta. Probá de nuevo en un rato o escribinos a <a className="underline" href={mailtoBase}>{sitio.email}</a>.</p> : null}
+          {estado === "ok" ? <p>Listo. Si no se abrió tu app de mensajes o de correo, escribinos a <Email className="underline" /> y te respondemos en un día hábil.</p> : null}
+          {estado === "error" ? <p className="font-semibold text-[#ffd9cf]">No pudimos enviar tu consulta. Probá de nuevo en un rato o escribinos a <Email className="underline" />.</p> : null}
         </div>
       </div>
     </form>

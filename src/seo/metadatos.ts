@@ -33,5 +33,9 @@ export const metadatosBase: Metadata = {
     apple: [{ url: ruta("/apple-touch-icon.png"), sizes: "180x180" }],
   },
   robots: { index: true, follow: true },
+  verification: {
+    ...(sitio.verificacionGoogle ? { google: sitio.verificacionGoogle } : {}),
+    ...(sitio.verificacionBing ? { other: { "msvalidate.01": sitio.verificacionBing } } : {}),
+  },
   formatDetection: { telephone: false },
 };

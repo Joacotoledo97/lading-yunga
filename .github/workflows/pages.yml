@@ -27,12 +27,24 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm run build
         env:
-          # Se cargan en Settings > Secrets and variables > Actions > Variables (no son secretas)
+          # Prefijo y URL que entrega GitHub Pages (dominio propio o usuario.github.io/repo).
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || steps.pages.outputs.base_url }}
+          # Todo lo demás se configura en Settings > Secrets and variables > Actions > Variables (no son secretas).
+          NEXT_PUBLIC_SITE_NAME: ${{ vars.NEXT_PUBLIC_SITE_NAME }}
+          NEXT_PUBLIC_EMAIL: ${{ vars.NEXT_PUBLIC_EMAIL }}
           NEXT_PUBLIC_WHATSAPP: ${{ vars.NEXT_PUBLIC_WHATSAPP }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
+          NEXT_PUBLIC_RAZON_SOCIAL: ${{ vars.NEXT_PUBLIC_RAZON_SOCIAL }}
+          NEXT_PUBLIC_PROVINCIAS: ${{ vars.NEXT_PUBLIC_PROVINCIAS }}
+          NEXT_PUBLIC_SOCIAL_URLS: ${{ vars.NEXT_PUBLIC_SOCIAL_URLS }}
+          NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
+          NEXT_PUBLIC_PLAUSIBLE_SRC: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_SRC }}
+          NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_VERIFICATION }}
+          NEXT_PUBLIC_BING_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_VERIFICATION }}
+          NEXT_PUBLIC_BLOQUEAR_ENTRENAMIENTO_IA: ${{ vars.NEXT_PUBLIC_BLOQUEAR_ENTRENAMIENTO_IA }}
+          NEXT_PUBLIC_ULTIMA_ACTUALIZACION: ${{ vars.NEXT_PUBLIC_ULTIMA_ACTUALIZACION }}
           NEXT_PUBLIC_OCULTAR_PENDIENTES: ${{ vars.NEXT_PUBLIC_OCULTAR_PENDIENTES }}
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
