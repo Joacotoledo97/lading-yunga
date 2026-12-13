@@ -45,7 +45,7 @@ Variables de entorno (se definen al compilar, ninguna es secreta):
 4. `public/CNAME` ya trae el dominio.
 5. Las variables `NEXT_PUBLIC_*` se cargan en Settings, Secrets and variables, Actions, pestaña Variables; el flujo las pasa al compilar.
 
-El sitio se sirve desde la raíz del dominio: no soporta publicarse bajo `usuario.github.io/repo` sin cambiar los enlaces absolutos.
+Sin dominio propio también funciona en `usuario.github.io/repo`: el flujo toma de GitHub Pages el prefijo y la URL. Los enlaces absolutos se escriben con `ruta()` (`src/contenido/sitio.ts`).
 
 ## Imágenes generadas
 

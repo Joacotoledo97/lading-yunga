@@ -20,6 +20,9 @@ export const sitio = {
   provincias: ["Salta", "Tucumán", "Córdoba"],
 } as const;
 
+// Antepone el prefijo de publicación a las rutas absolutas (vacío en un dominio propio).
+export const ruta = (camino: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${camino}`;
+
 export const linkWhatsapp = (mensaje: string) =>
   sitio.whatsapp
     ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(mensaje)}`

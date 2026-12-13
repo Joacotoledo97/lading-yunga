@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { sitio, MENSAJE_DEMO } from "@/contenido/sitio";
+import { sitio, MENSAJE_DEMO, ruta } from "@/contenido/sitio";
 
 type Errores = Partial<Record<"nombre" | "contacto" | "rol" | "provincia" | "consentimiento", string>>;
 
@@ -57,7 +57,7 @@ export function Formulario() {
         });
         if (!r.ok) throw new Error("fallo");
         evento("form_submit", { via: "endpoint" });
-        window.location.href = `/gracias/`;
+        window.location.href = ruta("/gracias/");
         return;
       }
       const texto = `${MENSAJE_DEMO}\n\nNombre: ${lead.nombre}\nContacto: ${lead.contacto}\nSoy: ${lead.rol}\nProvincia: ${lead.provincia}\nBarrios y lotes: ${lead.barrios_y_lotes || "-"}\n${lead.mensaje ? "Mensaje: " + lead.mensaje : ""}`;
@@ -131,7 +131,7 @@ export function Formulario() {
         <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-[0.98rem]">
           <input id="f-consentimiento" type="checkbox" name="consentimiento" className="mt-1 h-5 w-5 flex-none accent-[#386349]" aria-invalid={!!errores.consentimiento} aria-describedby={errores.consentimiento ? "e-consentimiento" : undefined} />
           <span>
-            Acepto que me contacten por mi consulta. Leí la <a className="underline underline-offset-2" href="/privacidad/">política de privacidad</a>.
+            Acepto que me contacten por mi consulta. Leí la <a className="underline underline-offset-2" href={ruta("/privacidad/")}>política de privacidad</a>.
           </span>
         </label>
         {errores.consentimiento ? <p id="e-consentimiento" className="mt-1 text-[0.92rem] font-semibold text-[#ffd9cf]">{errores.consentimiento}</p> : null}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sitio } from "@/contenido/sitio";
+import { sitio, ruta } from "@/contenido/sitio";
 
 export const titulo = "Yunga · Software para barrios privados y countries";
 export const descripcion =
@@ -29,8 +29,8 @@ export const metadatosBase: Metadata = {
     images: ["/og.png"],
   },
   icons: {
-    icon: [{ url: "/isotipo.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: ruta("/isotipo.svg"), type: "image/svg+xml" }, { url: ruta("/icon-192.png"), sizes: "192x192", type: "image/png" }],
+    apple: [{ url: ruta("/apple-touch-icon.png"), sizes: "180x180" }],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
