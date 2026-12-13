@@ -1,7 +1,7 @@
 import { Formulario } from "../Formulario";
 import { Pendiente } from "../ui/Pendiente";
 import { Email } from "../ui/Email";
-import { linkWhatsapp, MENSAJE_DEMO, ruta } from "@/contenido/sitio";
+import { linkWhatsapp, MENSAJE_DEMO, sitio, ruta } from "@/contenido/sitio";
 
 export function Cierre() {
   const wa = linkWhatsapp(MENSAJE_DEMO);
@@ -21,7 +21,7 @@ export function Cierre() {
             <p className="mt-2">
               {wa ? <a className="underline underline-offset-2" data-evento="whatsapp_click" data-origen="cierre" href={wa}>WhatsApp</a> : <Pendiente>número de WhatsApp</Pendiente>}
               {" · "}
-              <Email className="underline underline-offset-2" />
+              <Email />
             </p>
           </div>
         </div>

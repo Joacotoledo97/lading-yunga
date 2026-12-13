@@ -2,13 +2,14 @@ import { sitio } from "@/contenido/sitio";
 
 export const dynamic = "force-static";
 
+// /llms.txt generado con la URL y el contacto configurados. La evidencia de que ayude a aparecer en respuestas de IA es débil: es barato y no es la palanca.
 export function GET() {
-  const contacto = sitio.email ? `\n\n## Contacto\n\n${sitio.email}` : "";
-  return new Response(`# Yunga
+  const u = sitio.url;
+  const cuerpo = `# ${sitio.nombre}
 
-> Yunga es un software para administrar barrios privados, countries y comunidades del norte argentino. Reúne novedades oficiales, reclamos con seguimiento y expensas explicadas en una app para los vecinos y un panel para la administración.
+> ${sitio.nombre} es un software para administrar barrios privados, countries y comunidades del norte argentino. Reúne novedades oficiales, reclamos con seguimiento y expensas explicadas en una app para los vecinos y un panel para la administración.
 
-Yunga es de Salta (Argentina) y empieza por el NOA: Salta, Tucumán y Córdoba. Los vecinos usan la app desde el celular, sin descargar nada de una tienda. La administración carga la liquidación de expensas que ya hace (Yunga no la calcula ni cobra las expensas) y maneja uno o varios barrios desde un solo panel, con los datos de cada barrio separados.
+${sitio.nombre} es de Salta (Argentina) y empieza por el NOA: ${sitio.provincias.join(", ")}. Los vecinos usan la app desde el celular, sin descargar nada de una tienda. La administración carga la liquidación de expensas que ya hace (${sitio.nombre} no la calcula ni cobra las expensas) y maneja uno o varios barrios desde un solo panel, con los datos de cada barrio separados.
 
 ## Qué hace hoy
 
@@ -24,8 +25,10 @@ Yunga es de Salta (Argentina) y empieza por el NOA: Salta, Tucumán y Córdoba. 
 
 ## Páginas
 
-- [Inicio](${sitio.url}/): qué es, cómo funciona, para quién, preguntas frecuentes y pedido de demo.
-- [Preguntas frecuentes](${sitio.url}/#preguntas)
-- [Política de privacidad](${sitio.url}/privacidad/)
-- [Términos de uso](${sitio.url}/terminos/)${contacto}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+- [Inicio](${u}/): qué es, cómo funciona, para quién, preguntas frecuentes y pedido de demo.
+- [Preguntas frecuentes](${u}/#preguntas)
+- [Política de privacidad](${u}/privacidad/)
+- [Términos de uso](${u}/terminos/)
+${sitio.email ? `\n## Contacto\n\n${sitio.email}\n` : ""}`;
+  return new Response(cuerpo, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

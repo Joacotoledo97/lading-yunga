@@ -25,13 +25,13 @@ export function Pie() {
           <ul className="mt-3 space-y-1 text-[1rem]">
             <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href={ruta("/privacidad/")}>Privacidad</a></li>
             <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href={ruta("/terminos/")}>Términos</a></li>
-            <li className="flex min-h-[44px] items-center"><Email className="inline-flex min-h-[44px] items-center hover:text-action" /></li>
+            <li><Email className="inline-flex min-h-[44px] items-center hover:text-action" /></li>
           </ul>
         </nav>
       </div>
       <div className="contenedor relative mt-10 border-t border-divider pt-6 text-[0.92rem] text-text-2">
         <p>Barrios privados y countries de Salta, Tucumán y Córdoba.</p>
-        <p className="mt-1">© {sitio.anio} {sitio.razonSocial || "Yunga"}. Todos los derechos reservados. {sitio.razonSocial ? null : <Pendiente>razón social</Pendiente>}</p>
+        <p className="mt-1">© {sitio.anio} {sitio.razonSocial || sitio.nombre}. Todos los derechos reservados. {sitio.razonSocial ? null : <Pendiente>razón social</Pendiente>}</p>
       </div>
     </footer>
   );

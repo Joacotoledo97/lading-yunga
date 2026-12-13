@@ -3,6 +3,7 @@ import "./globals.css";
 import { bricolage, hanken } from "@/tema/fuentes";
 import { metadatosBase } from "@/seo/metadatos";
 import { Animaciones } from "@/componentes/Animaciones";
+import { sitio } from "@/contenido/sitio";
 
 export const metadata: Metadata = metadatosBase;
 export const viewport: Viewport = { themeColor: "#F1E9DB", width: "device-width", initialScale: 1 };
@@ -20,6 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <Animaciones />
+        {sitio.plausibleDominio ? (
+          <script defer data-domain={sitio.plausibleDominio} src={sitio.plausibleScript} />
+        ) : null}
       </body>
     </html>
   );

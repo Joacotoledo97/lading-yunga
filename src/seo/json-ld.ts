@@ -10,7 +10,7 @@ export function grafoJsonLd() {
       {
         "@type": "Organization",
         "@id": `${base}/#organizacion`,
-        name: "Yunga",
+        name: sitio.nombre,
         url: `${base}/`,
         logo: `${base}/logo-yunga.png`,
         description: sitio.descripcionCorta,
@@ -18,20 +18,20 @@ export function grafoJsonLd() {
         ...(sitio.email
           ? { contactPoint: { "@type": "ContactPoint", contactType: "ventas", email: sitio.email, availableLanguage: "es-AR" } }
           : {}),
-        sameAs: [],
+        sameAs: [...sitio.perfiles],
       },
       {
         "@type": "WebSite",
         "@id": `${base}/#sitio`,
         url: `${base}/`,
-        name: "Yunga",
+        name: sitio.nombre,
         inLanguage: "es-AR",
         publisher: { "@id": `${base}/#organizacion` },
       },
       {
         "@type": "SoftwareApplication",
         "@id": `${base}/#producto`,
-        name: "Yunga",
+        name: sitio.nombre,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web, Android, iOS (aplicación web instalable)",
         description:
