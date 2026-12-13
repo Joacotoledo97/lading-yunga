@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Pendiente } from "@/componentes/ui/Pendiente";
-import { sitio } from "@/contenido/sitio";
+import { sitio, ruta } from "@/contenido/sitio";
 
 export const metadata: Metadata = {
   title: "Política de privacidad · Yunga",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Pagina() {
   return (
     <main id="contenido" className="contenedor max-w-[46rem] py-20">
-      <a href="/" className="link text-[0.95rem]">← Volver al inicio</a>
+      <a href={ruta("/")} className="link text-[0.95rem]">← Volver al inicio</a>
       <p className="etiqueta mt-10">Borrador</p>
       <h1 className="mt-3 !text-[clamp(2.2rem,1.4rem+3.6vw,3.6rem)]">Política de privacidad</h1>
       <p className="mt-4"><Pendiente>revisión legal de este texto antes de publicar</Pendiente></p>

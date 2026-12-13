@@ -44,7 +44,7 @@ Variables de entorno (se definen al compilar, ninguna es secreta):
 3. En el DNS del dominio: registros `A` del apex hacia las IP de GitHub Pages y un `CNAME` de `www` hacia `<usuario>.github.io` (confirmá las IP vigentes en la documentación de GitHub).
 4. `public/CNAME` ya trae el dominio.
 
-El sitio se sirve desde la raíz del dominio: no soporta publicarse bajo `usuario.github.io/repo` sin cambiar los enlaces absolutos.
+Sin dominio propio también funciona en `usuario.github.io/repo`: el flujo toma de GitHub Pages el prefijo y la URL. Los enlaces absolutos se escriben con `ruta()` (`src/contenido/sitio.ts`).
 
 ## Imágenes generadas
 

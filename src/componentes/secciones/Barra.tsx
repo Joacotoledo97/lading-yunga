@@ -1,3 +1,4 @@
+import { ruta } from "@/contenido/sitio";
 import { Menu } from "lucide-react";
 import { CtaDemo } from "../ui/Cta";
 
@@ -14,7 +15,7 @@ export function Barra() {
       <div className="contenedor flex h-[68px] items-center justify-between gap-4">
         <a href="#top" aria-label="Yunga, inicio" className="flex items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-yunga.svg" alt="Yunga" width={142} height={30} className="h-[30px] w-auto" />
+          <img src={ruta("/logo-yunga.svg")} alt="Yunga" width={142} height={30} className="h-[30px] w-auto" />
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
           {links.map(([t, h]) => (

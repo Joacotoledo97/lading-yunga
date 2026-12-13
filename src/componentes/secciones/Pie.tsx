@@ -1,14 +1,14 @@
 import { Pendiente } from "../ui/Pendiente";
-import { sitio } from "@/contenido/sitio";
+import { sitio, ruta } from "@/contenido/sitio";
 
 export function Pie() {
   return (
     <footer className="relative overflow-hidden border-t border-divider pb-24 pt-14 md:pb-14">
-      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/topo-pie.svg)" }} />
+      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${ruta("/topo-pie.svg")})` }} />
       <div className="contenedor relative grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-yunga.svg" alt="Yunga" width={160} height={34} className="h-[34px] w-auto" />
+          <img src={ruta("/logo-yunga.svg")} alt="Yunga" width={160} height={34} className="h-[34px] w-auto" />
           <p className="mt-4 max-w-[26rem] text-[1rem] text-text-2">El barrio, ordenado. Software para barrios privados y countries del norte argentino.</p>
         </div>
         <nav aria-label="Pie" className="md:col-span-3">
@@ -22,8 +22,8 @@ export function Pie() {
         <nav aria-label="Legal" className="md:col-span-4">
           <p className="etiqueta">Legal y contacto</p>
           <ul className="mt-3 space-y-1 text-[1rem]">
-            <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href="/privacidad/">Privacidad</a></li>
-            <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href="/terminos/">Términos</a></li>
+            <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href={ruta("/privacidad/")}>Privacidad</a></li>
+            <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href={ruta("/terminos/")}>Términos</a></li>
             <li><a className="inline-flex min-h-[44px] items-center hover:text-action" href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
           </ul>
         </nav>
