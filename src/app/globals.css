@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* Tokens de la marca «Helecho y lino» (ADR 0013 del repo del producto). Solo tema claro. */
+:root {
+  color-scheme: light;
+  --c-bg: #f1e9db;
+  --c-surface: #fcf8ef;
+  --c-sunken: #e7ddca;
+  --c-divider: #ddd2bf;
+  --c-field: #7b8378;
+  --c-text: #222c25;
+  --c-text-2: #4a554d;
+  --c-action: #386349;
+  --c-action-hover: #2e5240;
+  --c-action-pressed: #264536;
+  --c-action-subtle: #dfe8dc;
+  --c-accent: #8f5238;
+  --c-success: #2e6b4a;
+  --c-success-bg: #dcebdf;
+  --c-warning: #8a5a00;
+  --c-warning-bg: #f3e3bf;
+  --c-error: #a63a2b;
+  --c-error-bg: #f2d9d3;
+  --c-info: #2f5f82;
+  --c-info-bg: #d9e5ee;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-divider: var(--c-divider);
+  --color-field: var(--c-field);
+  --color-text: var(--c-text);
+  --color-text-2: var(--c-text-2);
+  --color-action: var(--c-action);
+  --color-action-hover: var(--c-action-hover);
+  --color-action-subtle: var(--c-action-subtle);
+  --color-accent: var(--c-accent);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-error: var(--c-error);
+  --color-info: var(--c-info);
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-sheet: 16px;
+}
+
+@layer base {
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 1024px) { body { font-size: 1.1875rem; } }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; color: var(--c-text); }
+p, li { text-wrap: pretty; }
+
+h1 { font-size: clamp(2.75rem, 1.4rem + 6.4vw, 5.5rem); line-height: 1.0; letter-spacing: -0.035em; font-weight: 700; }
+h2 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.4rem); line-height: 1.06; }
+h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.12; }
+
+:focus-visible { outline: 3px solid var(--c-action); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--c-action); color: var(--c-surface); }
+
+}
+
+@layer components {
+.contenedor { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .contenedor { padding-inline: 2rem; } }
+@media (min-width: 1280px) { .contenedor { padding-inline: 3rem; } }
+
+.seccion { padding-block: clamp(4.5rem, 3rem + 7vw, 9.5rem); }
+
+/* Etiqueta editorial */
+.etiqueta {
+  font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--c-text-2);
+}
+.etiqueta .num { color: var(--c-accent); margin-right: 0.6em; }
+
+.cifra { font-variant-numeric: tabular-nums; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.7rem 1.4rem; border-radius: var(--radius-control);
+  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
+}
+.btn-lg { min-height: 56px; padding: 0.85rem 1.8rem; font-size: 1.0625rem; }
+.btn-primario { background: var(--c-action); color: var(--c-surface); }
+.btn-primario:hover { background: var(--c-action-hover); }
+.btn-primario:active { background: var(--c-action-pressed); transform: translateY(1px); }
+.btn-secundario { border-color: var(--c-text); color: var(--c-text); background: transparent; }
+.btn-secundario:hover { background: var(--c-text); color: var(--c-bg); }
+.btn-invertido { background: var(--c-surface); color: var(--c-action); }
+.btn-invertido:hover { background: #fff; }
+.link { color: var(--c-action); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+.link:hover { color: var(--c-action-hover); }
+
+/* Filas con divisor */
+.fila { border-top: 1px solid var(--c-divider); padding-block: 1.1rem; }
+.fila:last-child { border-bottom: 1px solid var(--c-divider); }
+
+/* Porque: firma del producto */
+.porque {
+  background: var(--c-sunken); border-radius: var(--radius-control); padding: 0.9rem 1.1rem;
+  font-size: 0.98rem; line-height: 1.45; color: var(--c-text);
+}
+.porque b { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 0.2rem; }
+
+/* Chips de estado (con ícono y texto) */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.18rem 0.6rem; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.chip-ok { background: var(--c-success-bg); color: var(--c-success); }
+.chip-warn { background: var(--c-warning-bg); color: var(--c-warning); }
+.chip-info { background: var(--c-info-bg); color: var(--c-info); }
+.chip-nuevo { background: var(--c-error-bg); color: var(--c-error); }
+.chip-neutro { background: var(--c-sunken); color: var(--c-text-2); }
+
+/* Marcadores de definiciones pendientes (visibles a propósito) */
+.pendiente {
+  display: inline-block; border: 1.5px dashed var(--c-accent); color: var(--c-accent);
+  border-radius: 4px; padding: 0.05rem 0.45rem; font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+  background: rgba(143, 82, 56, 0.06); vertical-align: middle;
+}
+
+/* Pull quote */
+.cita { border-left: 3px solid var(--c-accent); padding-left: 1.25rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.015em; }
+
+/* Topografía */
+.topo path { fill: none; stroke: var(--c-action); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.2; }
+.topo-reverso path { stroke: var(--c-surface); opacity: 0.2; }
+
+/* Acordeón */
+details.faq { border-top: 1px solid var(--c-divider); }
+details.faq:last-of-type { border-bottom: 1px solid var(--c-divider); }
+details.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center;
+  padding: 1.25rem 0; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em;
+}
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary .mas { flex: none; transition: transform 200ms ease-out; color: var(--c-action); }
+details.faq[open] summary .mas { transform: rotate(45deg); }
+details.faq .resp { padding: 0 0 1.4rem; max-width: 62ch; color: var(--c-text-2); }
+
+/* Formularios */
+.campo label { display: block; font-weight: 600; font-size: 0.98rem; margin-bottom: 0.35rem; }
+.campo input, .campo select, .campo textarea {
+  width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border-radius: var(--radius-control);
+  border: 1.5px solid var(--c-field); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: 1rem;
+}
+.campo textarea { min-height: 96px; resize: vertical; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--c-action); outline-offset: 2px; }
+.campo .ayuda { font-size: 0.88rem; color: var(--c-text-2); margin-top: 0.25rem; }
+.campo .error { font-size: 0.92rem; color: var(--c-error); margin-top: 0.25rem; font-weight: 600; }
+
+/* Aparición progresiva: sin JS todo se ve. */
+.js [data-rev] { opacity: 0; transform: translateY(12px); transition: opacity 320ms ease-out, transform 320ms ease-out; transition-delay: var(--d, 0ms); }
+.js [data-rev].visto { opacity: 1; transform: none; }
+
+/* Chat guionado */
+.js .chat-guion .burbuja { opacity: 0; transform: translateY(6px); }
+.js .chat-guion.visto .burbuja { animation: entra 360ms ease-out forwards; animation-delay: calc(var(--i) * 900ms + 300ms); }
+@keyframes entra { to { opacity: 1; transform: none; } }
+
+/* Ciclo de estado del reclamo: tres chips superpuestos; sin JS se ve solo el primero. */
+.ciclo { display: inline-grid; }
+.ciclo > span { grid-area: 1 / 1; justify-self: start; }
+.ciclo .est-2, .ciclo .est-3 { opacity: 0; }
+.js .ciclo.visto .est-1 { animation: apaga 0.01s linear forwards 1.6s; }
+.js .ciclo.visto .est-2 { animation: prende 0.01s linear forwards 1.6s, apaga 0.01s linear forwards 3.4s; }
+.js .ciclo.visto .est-3 { animation: prende 0.01s linear forwards 3.4s; }
+@keyframes prende { to { opacity: 1; } }
+@keyframes apaga { to { opacity: 0; } }
+
+/* Dibujo de curvas de nivel (hero) */
+.js .topo-dibuja path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibuja 2.2s ease-out forwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes dibuja { to { stroke-dashoffset: 0; } }
+
+/* Pestañas */
+.js [data-inactivo] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-rev] { opacity: 1; transform: none; transition: none; }
+  .js .chat-guion .burbuja { opacity: 1; transform: none; animation: none !important; }
+  .js .topo-dibuja path { stroke-dashoffset: 0; animation: none; }
+  .ciclo .est-1 { opacity: 0 !important; animation: none !important; }
+  .ciclo .est-2 { opacity: 1 !important; animation: none !important; }
+  .ciclo .est-3 { opacity: 0 !important; animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Texto sobre el bloque verde del cierre */
+.sobre-verde .campo label { color: var(--c-surface); }
+.sobre-verde .campo .ayuda { color: rgba(252, 248, 239, 0.82); }
+.sobre-verde .campo .error { color: #ffd9cf; }
+.sobre-verde .pendiente { color: #fff; border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.12); }
+
+}
